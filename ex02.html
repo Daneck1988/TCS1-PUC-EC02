@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Exercício 2</title>
+</head>
+<body>
+	<!-- Método de colocar formulário dentro de tabela
+	     que eu aprendi no curso técnico -->
+	<table>
+		<tr>
+			<td><label for="nome">Nome: </label></td>
+			<td><input type="text" name="Nome" id="nome"></td>
+		</tr>
+		<tr>
+			<td><label for="idade">Idade: </label></td>
+			<td><input type="number" name="Idade" id="idade"></td>
+		</tr>
+		<tr>
+			<td><label for="cargo">Cargo: </label></td>
+			<td><input type="text" name="Cargo" id="cargo"></td>
+		</tr>
+		<tr>
+			<td><label for="salario">Salário: </label></td>
+			<td><input type="number" name="Salário" id="salario"></td>
+		</tr>
+		<tr>
+			<td><button id="cadastrarFuncionario" type="button" onclick="cadastrarFuncionario()">Cadastrar</button></td>
+		</tr>
+	</table>
+
+	<table id="tabelaDados"></table>
+
+	<script type="text/javascript" src="ex02.js"></script>
+</body>
+</html>
