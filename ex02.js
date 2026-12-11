@@ -53,11 +53,11 @@ function redesenharTabela(){
 		let tabelaLinhaBotoes = document.createElement("td")
 		let tabelaLinhaEdit = document.createElement("button")
 		tabelaLinhaEdit.textContent = "Editar"
-		tabelaLinhaEdit.onclick = function(){editarFuncionario(i)}
+		tabelaLinhaEdit.onclick = () => editarFuncionario(i)
 		tabelaLinhaBotoes.appendChild(tabelaLinhaEdit)
 		let tabelaLinhaDelete = document.createElement("button")
 		tabelaLinhaDelete.textContent = "Deletar"
-		tabelaLinhaDelete.onclick = function(){excluirFuncionario(i)}
+		tabelaLinhaDelete.onclick = () => excluirFuncionario(i)
 		tabelaLinhaBotoes.appendChild(tabelaLinhaDelete)
 
 		let tabelaLinhaNome = document.createElement("td")
@@ -101,7 +101,7 @@ function editarFuncionario(index){
 	formSalario.value = funcionarios[index].getSalario()
 
 	formCadastrar.innerHTML = "Atualizar"
-	formCadastrar.onclick = function(){editarFuncionarioAplicar(index)}
+	formCadastrar.onclick = () => editarFuncionarioAplicar(index)
 }
 
 function editarFuncionarioAplicar(index){
@@ -116,7 +116,7 @@ function editarFuncionarioAplicar(index){
 	formSalario.value = ""
 
 	formCadastrar.innerHTML = "Cadastrar"
-	formCadastrar.onclick = function(){cadastrarFuncionario()}
+	formCadastrar.onclick = () => cadastrarFuncionario()
 
 	redesenharTabela()
 }
@@ -129,6 +129,7 @@ function excluirFuncionario(index){
 /********
  * Main *
  ********/
+formCadastrar.onclick = () => cadastrarFuncionario()
 redesenharTabela()
 
 /*********
