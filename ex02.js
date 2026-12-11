@@ -36,6 +36,12 @@ let formCadastrar = document.getElementById("cadastrarFuncionario")
 
 let tabelaFuncionarios = document.getElementById("tabelaDados")
 
+let reportOutput = document.getElementById("progOutput")
+let reportSalOv5k = document.getElementById("btnMaior5k")
+let reportAvgSal = document.getElementById("btnMediaSalario")
+let reportUniqueRoles = document.getElementById("btnCargosUnicos")
+let reportNamesAllcaps = document.getElementById("btnNomesMaiusculo")
+
 /*************************
  * Manipulação da Tabela *
  *************************/
@@ -126,10 +132,50 @@ function excluirFuncionario(index){
 	redesenharTabela()
 }
 
+/**************
+ * Relatórios *
+ **************/
+function CalcularSalarioAcimaDoAlvo(alvo = 5000){
+	reportOutput.innerHTML = `Funcionários com salário acima de R$${alvo}:<br>`
+
+	funcionarios.filter(funcionario => funcionario.getSalario() > alvo)
+	.forEach(funcionario => reportOutput.innerHTML += `${funcionario.getNome()}<br>`);
+}
+
+function CalcularMediaSalarial(){
+	let n = 0
+	let media = funcionarios.reduce((acc, funcionario) => {
+		n += 1;
+		return acc + (funcionario.getSalario() - acc)/n
+	}, 0)
+
+	reportOutput.innerHTML = `A média salarial é de R$${media.toFixed(2)}<br>`
+}
+
+function MostrarCargosUnicos(){
+	cargos = new Set()
+	funcionarios.reduce((prev, curr) => cargos.add(curr.getCargo()))
+	reportOutput.innerHTML = "Cargos da empresa:<br>"
+	cargos.forEach(cargo => reportOutput.innerHTML += `${cargo}<br>`)
+}
+
+function MostrarNomesAllcaps(){
+	nomesAC = funcionarios.map(funcionario => funcionario.getNome().toUpperCase())
+	
+	reportOutput.innerHTML = "Nomes em All Caps:<br>"
+	nomesAC.forEach(nome => reportOutput.innerHTML += `${nome}<br>`)
+}
+
 /********
  * Main *
  ********/
 formCadastrar.onclick = () => cadastrarFuncionario()
+
+reportSalOv5k.onclick = () => CalcularSalarioAcimaDoAlvo()
+reportAvgSal.onclick = () => CalcularMediaSalarial()
+reportUniqueRoles.onclick = () => MostrarCargosUnicos()
+reportNamesAllcaps.onclick = () => MostrarNomesAllcaps()
+
 redesenharTabela()
 
 /*********
