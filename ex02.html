@@ -4,43 +4,48 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Exercício 2</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 </head>
 <body>
+<div class="container">
 	<!-- Método de colocar formulário dentro de tabela
 	     que eu aprendi no curso técnico -->
-	<table>
+	<table class="table">
 		<tr>
-			<td><label for="nome">Nome: </label></td>
-			<td><input type="text" name="Nome" id="nome"></td>
+			<td><label for="nome" class="form-label">Nome: </label></td>
+			<td><input type="text" name="Nome" id="nome" class="form-control" required/></td>
 		</tr>
 		<tr>
-			<td><label for="idade">Idade: </label></td>
-			<td><input type="number" name="Idade" id="idade"></td>
+			<td><label for="idade" class="form-label">Idade: </label></td>
+			<td><input type="number" name="Idade" id="idade" class="form-control" required/></td>
 		</tr>
 		<tr>
-			<td><label for="cargo">Cargo: </label></td>
-			<td><input type="text" name="Cargo" id="cargo"></td>
+			<td><label for="cargo" class="form-label">Cargo: </label></td>
+			<td><input type="text" name="Cargo" id="cargo" class="form-control" required/></td>
 		</tr>
 		<tr>
-			<td><label for="salario">Salário: </label></td>
-			<td><input type="number" name="Salário" id="salario"></td>
+			<td><label for="salario" class="form-label">Salário: </label></td>
+			<td><input type="number" name="Salário" id="salario" class="form-control" required/></td>
 		</tr>
 		<tr>
-			<td><button id="cadastrarFuncionario" type="button">Cadastrar</button></td>
+			<td><button id="cadastrarFuncionario" type="submit" class="btn-solid theme-primary">Cadastrar</button></td>
+			<td></td>
 		</tr>
 	</table>
 
-	<table id="tabelaDados"></table>
+	<table id="tabelaDados" class="table"></table>
 
 	<p>Relatórios rápidos</p>
 
-	<button id="btnMaior5k" type="button">Listar salários maiores que 5 mil</button>
-	<button id="btnMediaSalario" type="button">Calcular média dos salários</button>
-	<button id="btnCargosUnicos" type="button">Mostrar cargos únicos</button>
-	<button id="btnNomesMaiusculo" type="button">Listar nomes com letras maiúsculas</button>
+	<button id="btnMaior5k" type="button" class="btn-outline theme-primary">Listar salários maiores que 5 mil</button>
+	<button id="btnMediaSalario" type="button" class="btn-outline theme-success">Calcular média dos salários</button>
+	<button id="btnCargosUnicos" type="button" class="btn-outline theme-danger">Mostrar cargos únicos</button>
+	<button id="btnNomesMaiusculo" type="button" class="btn-outline theme-warning">Listar nomes com letras maiúsculas</button>
 
 	<p id="progOutput"></p>
 
 	<script type="text/javascript" src="ex02.js"></script>
+	<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</div>
 </body>
 </html>

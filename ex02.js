@@ -24,6 +24,18 @@ function Funcionario(nome, idade, cargo, salario){
 }
 
 let funcionarios = []
+let funcionarioEditando = null
+let funcionarioEditandoBtn = null
+
+function getArrayFromLocalStorage(){
+	funcionarios = []
+	for(let nome in localStorage){
+		if(localStorage.hasOwnProperty(nome)){
+			propriedades = localStorage.getItem(nome).split(";")
+			funcionarios.push(new Funcionario(nome, propriedades[0], propriedades[1], propriedades[2]))
+		}
+	}
+}
 
 /**************************
  * Elementos do Documento *
@@ -59,11 +71,16 @@ function redesenharTabela(){
 		let tabelaLinhaBotoes = document.createElement("td")
 		let tabelaLinhaEdit = document.createElement("button")
 		tabelaLinhaEdit.textContent = "Editar"
-		tabelaLinhaEdit.onclick = () => editarFuncionario(i)
+		tabelaLinhaEdit.onclick = () => editarFuncionario(event, i)
+		tabelaLinhaEdit.classList.add("btn-outline")
+		tabelaLinhaEdit.classList.add("theme-success")
 		tabelaLinhaBotoes.appendChild(tabelaLinhaEdit)
 		let tabelaLinhaDelete = document.createElement("button")
 		tabelaLinhaDelete.textContent = "Deletar"
 		tabelaLinhaDelete.onclick = () => excluirFuncionario(i)
+		tabelaLinhaDelete.style["margin-left"] = "10px"
+		tabelaLinhaDelete.classList.add("btn-outline")
+		tabelaLinhaDelete.classList.add("theme-danger")
 		tabelaLinhaBotoes.appendChild(tabelaLinhaDelete)
 
 		let tabelaLinhaNome = document.createElement("td")
@@ -91,30 +108,70 @@ function redesenharTabela(){
 	tabelaFuncionarios.appendChild(tabelaContent)
 }
 
+function validarEntrada(nome, idade, cargo, salario){
+	if(nome != "" && localStorage.getItem(nome) !== null){
+		alert("Nome já existe na tabela!")
+		return false
+	}
+	if(nome.includes(";")){
+		alert("Nome não pode conter ';'!")
+		return false
+	}
+	if(isNaN(idade)){
+		alert("Idade inválida, deve ser um número!")
+		return false
+	}
+	if(cargo.includes(";")){
+		alert("Cargo não pode conter ';'!")
+		return false
+	}
+	if(isNaN(salario)){
+		alert("Salário inválido, deve ser um número!")
+		return false
+	}
+	return true
+}
+
 function cadastrarFuncionario(){
+	if(formNome.value == "" || formIdade.value == "" || formCargo.value == "" || formSalario.value == "") return
+	if(!validarEntrada(formNome.value, formIdade.value, formCargo.value, formSalario.value)) return
+
+	localStorage.setItem(formNome.value, `${formIdade.value};${formCargo.value};${formSalario.value}`)
 	funcionarios.push(new Funcionario(formNome.value, formIdade.value, formCargo.value, formSalario.value))
+	console.log(`Novo funcionário salvo: ${funcionarios[funcionarios.length-1]}`)
+
 	formNome.value = ""
 	formIdade.value = ""
 	formCargo.value = ""
 	formSalario.value = ""
+
 	redesenharTabela()
 }
 
-function editarFuncionario(index){
+function editarFuncionario(evt, index){
 	formNome.value = funcionarios[index].getNome()
 	formIdade.value = funcionarios[index].getIdade()
 	formCargo.value = funcionarios[index].getCargo()
 	formSalario.value = funcionarios[index].getSalario()
+	funcionarioEditando = index
+	funcionarioEditandoBtn = evt.currentTarget
 
 	formCadastrar.innerHTML = "Atualizar"
+	funcionarioEditandoBtn.classList.add("disabled")
+	funcionarioEditandoBtn.classList.add("btn-solid")
+	funcionarioEditandoBtn.classList.remove("btn-outline")
+	funcionarioEditandoBtn.onclick = () => {}
+	
 	formCadastrar.onclick = () => editarFuncionarioAplicar(index)
 }
 
 function editarFuncionarioAplicar(index){
+	localStorage.removeItem(funcionarios[index].getNome())
 	funcionarios[index].setNome(formNome.value)
 	funcionarios[index].setIdade(formIdade.value)
 	funcionarios[index].setCargo(formCargo.value)
 	funcionarios[index].setSalario(formSalario.value)
+	localStorage.setItem(funcionarios[index].getNome(), `${funcionarios[index].getIdade()};${funcionarios[index].getCargo()};${funcionarios[index].getSalario()}`)
 
 	formNome.value = ""
 	formIdade.value = ""
@@ -124,10 +181,22 @@ function editarFuncionarioAplicar(index){
 	formCadastrar.innerHTML = "Cadastrar"
 	formCadastrar.onclick = () => cadastrarFuncionario()
 
+	funcionarioEditando = null
+	funcionarioEditandoBtn.classList.remove("disabled")
+	funcionarioEditandoBtn.classList.remove("btn-solid")
+	funcionarioEditandoBtn.classList.add("btn-outline")
+	funcionarioEditandoBtn.onclick = () => editarFuncionario(this, index)
+	funcionarioEditandoBtn = null
+
 	redesenharTabela()
 }
 
 function excluirFuncionario(index){
+	if(index === funcionarioEditando){
+		alert("Não pode deletar quem está sendo editado!")
+		return
+	}
+	localStorage.removeItem(funcionarios[index].getNome())
 	funcionarios.splice(index, 1)
 	redesenharTabela()
 }
@@ -176,6 +245,7 @@ reportAvgSal.onclick = () => CalcularMediaSalarial()
 reportUniqueRoles.onclick = () => MostrarCargosUnicos()
 reportNamesAllcaps.onclick = () => MostrarNomesAllcaps()
 
+getArrayFromLocalStorage()
 redesenharTabela()
 
 /*********
@@ -183,37 +253,42 @@ redesenharTabela()
  *********/
 
 // Valores gerados por IA. Único uso de IA nesta tarefa
+function directAdd(nome, idade, cargo, salario){
+	if(!validarEntrada(nome, idade, cargo, salario)) return
+	localStorage.setItem(nome, `${idade};${cargo};${salario}`)
+	funcionarios.push(new Funcionario(nome, idade, cargo, salario))
+}
+
 function dnkdata(){
-	funcionarios.push(new Funcionario("Olivia", 34, "Software Engineer", 95000))
-	funcionarios.push(new Funcionario("Liam", 28, "Data Analyst", 72000))
-	funcionarios.push(new Funcionario("Emma", 45, "Product Manager", 128000))
-	funcionarios.push(new Funcionario("Noah", 19, "Intern", 32000))
-	funcionarios.push(new Funcionario("Ava", 52, "CTO", 210000))
-	funcionarios.push(new Funcionario("Ethan", 31, "DevOps Engineer", 105000))
-	funcionarios.push(new Funcionario("Sophia", 24, "UX Designer", 68000))
-	funcionarios.push(new Funcionario("Mason", 41, "Engineering Manager", 155000))
-	funcionarios.push(new Funcionario("Isabella", 37, "HR Specialist", 61000))
-	funcionarios.push(new Funcionario("Lucas", 22, "Junior Developer", 54000))
-	funcionarios.push(new Funcionario("Mia", 29, "Marketing Coordinator", 58000))
-	funcionarios.push(new Funcionario("Logan", 58, "VP of Sales", 185000))
-	funcionarios.push(new Funcionario("Charlotte", 26, "QA Engineer", 74000))
-	funcionarios.push(new Funcionario("Elijah", 33, "Backend Developer", 98000))
-	funcionarios.push(new Funcionario("Amelia", 47, "Finance Director", 162000))
-	funcionarios.push(new Funcionario("James", 20, "Support Technician", 41000))
-	funcionarios.push(new Funcionario("Harper", 39, "Scrum Master", 112000))
-	funcionarios.push(new Funcionario("Benjamin", 55, "Chief Architect", 195000))
-	funcionarios.push(new Funcionario("Evelyn", 23, "Content Strategist", 56000))
-	funcionarios.push(new Funcionario("Alexander", 30, "Frontend Developer", 92000))
-	funcionarios.push(new Funcionario("Abigail", 36, "Business Analyst", 87000))
-	funcionarios.push(new Funcionario("Michael", 49, "Operations Manager", 134000))
-	funcionarios.push(new Funcionario("Emily", 27, "Recruiter", 63000))
-	funcionarios.push(new Funcionario("Daniel", 42, "Security Engineer", 141000))
-	funcionarios.push(new Funcionario("Elizabeth", 25, "Data Scientist", 108000))
-	funcionarios.push(new Funcionario("Henry", 61, "CEO", 320000))
-	funcionarios.push(new Funcionario("Sofia", 32, "Mobile Developer", 101000))
-	funcionarios.push(new Funcionario("Jackson", 21, "Junior Designer", 47000))
-	funcionarios.push(new Funcionario("Aria", 44, "Legal Counsel", 149000))
-	funcionarios.push(new Funcionario("Sebastian", 38, "Site Reliability Engineer", 126000))
+	directAdd("Olivia", 34, "Software Engineer", 95000)
+	directAdd("Liam", 28, "Data Analyst", 72000)
+	directAdd("Emma", 45, "Product Manager", 128000)
+	directAdd("Noah", 19, "Intern", 32000)
+	directAdd("Ava", 52, "CTO", 210000)
+	directAdd("Ethan", 31, "DevOps Engineer", 105000)
+	directAdd("Sophia", 24, "UX Designer", 68000)
+	directAdd("Mason", 41, "Engineering Manager", 155000)
+	directAdd("Isabella", 37, "HR Specialist", 61000)
+	directAdd("Lucas", 22, "Junior Developer", 54000)
+	directAdd("Mia", 29, "Marketing Coordinator", 58000)
+	directAdd("Logan", 58, "VP of Sales", 185000)
+	directAdd("Charlotte", 26, "QA Engineer", 74000)
+	directAdd("Elijah", 33, "Backend Developer", 98000)
+	directAdd("Amelia", 47, "Finance Director", 162000)
+	directAdd("James", 20, "Support Technician", 41000)
+	directAdd("Harper", 39, "Scrum Master", 112000)
+	directAdd("Benjamin", 55, "Chief Architect", 195000)
+	directAdd("Evelyn", 23, "Content Strategist", 56000)
+	directAdd("Alexander", 30, "Frontend Developer", 92000)
+	directAdd("Abigail", 36, "Business Analyst", 87000)
+	directAdd("Michael", 49, "Operations Manager", 134000)
+	directAdd("Emily", 27, "Recruiter", 63000)
+	directAdd("Daniel", 42, "Security Engineer", 141000)
+	directAdd("Elizabeth", 25, "Data Scientist", 108000)
+	directAdd("Henry", 61, "CEO", 320000)
+	directAdd("Sofia", 32, "Mobile Developer", 101000)
+	directAdd("Jackson", 21, "Junior Designer", 47000)
+	directAdd("Aria", 44, "Legal Counsel", 149000)
+	directAdd("Sebastian", 38, "Site Reliability Engineer", 126000)
 	redesenharTabela()
 }
-dnkdata()
